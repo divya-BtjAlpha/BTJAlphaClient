@@ -1,0 +1,80 @@
+<div class="settings-container">
+  <div class="page-header">
+    <h1>System Settings</h1>
+    <p>Configure your Workzen admin panel preferences</p>
+  </div>
+
+  <div class="settings-grid">
+    <div class="settings-card">
+      <h2>General Settings</h2>
+      <div class="setting-item">
+        <div class="setting-info">
+          <h3>Notifications</h3>
+          <p>Enable system notifications</p>
+        </div>
+        <div class="toggle-switch" [class.active]="settings.notifications" 
+             (click)="updateSetting('notifications', !settings.notifications)">
+          <div class="toggle-slider"></div>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-info">
+          <h3>Email Alerts</h3>
+          <p>Receive email notifications</p>
+        </div>
+        <div class="toggle-switch" [class.active]="settings.emailAlerts" 
+             (click)="updateSetting('emailAlerts', !settings.emailAlerts)">
+          <div class="toggle-slider"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <h2>System Preferences</h2>
+      <div class="setting-item">
+        <div class="setting-info">
+          <h3>Auto Backup</h3>
+          <p>Automatic data backup enabled</p>
+        </div>
+        <div class="toggle-switch" [class.active]="settings.autoBackup" 
+             (click)="updateSetting('autoBackup', !settings.autoBackup)">
+          <div class="toggle-slider"></div>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-info">
+          <h3>Dark Mode</h3>
+          <p>Switch to dark theme</p>
+        </div>
+        <div class="toggle-switch" [class.active]="settings.darkMode" 
+             (click)="updateSetting('darkMode', !settings.darkMode)">
+          <div class="toggle-slider"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="system-info">
+    <h2>System Information</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">Version</div>
+        <div class="info-value">v2.1.0</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Last Updated</div>
+        <div class="info-value">2024-01-15</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Server Status</div>
+        <div class="info-value status-online">Online</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Database</div>
+        <div class="info-value">Connected</div>
+      </div>
+    </div>
+  </div>
+</div>

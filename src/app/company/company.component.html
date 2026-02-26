@@ -1,0 +1,311 @@
+<div class="company-container">
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Company Management</h1>
+      <p>Manage and monitor all registered companies in the system</p>
+    </div>
+    <button class="btn btn-primary" (click)="showAddForm()">
+      <i class="fas fa-plus"></i>
+      Add New Company
+    </button>
+  </div>
+
+  <!-- Add Company Form -->
+  <!-- Add Company Form -->
+  <div class="add-company-form" *ngIf="isFormVisible">
+    <div class="card">
+      <div class="card-header">
+        <h2>Add New Company</h2>
+        <button class="close-btn" (click)="hideAddForm()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form (ngSubmit)="onSubmit()" #companyForm="ngForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="companyName">Company Name *</label>
+            <input 
+              type="text" 
+              id="companyName" 
+              name="companyName" 
+              [(ngModel)]="companyData.companyName" 
+              class="form-control" 
+              placeholder="Enter company name" 
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <input 
+              type="text" 
+              id="location" 
+              name="location" 
+              [(ngModel)]="companyData.location" 
+              class="form-control" 
+              placeholder="Enter location" 
+              required
+            >
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactPerson">Contact Person *</label>
+            <input 
+              type="text" 
+              id="contactPerson" 
+              name="contactPerson" 
+              [(ngModel)]="companyData.contactPerson" 
+              class="form-control" 
+              placeholder="Enter contact person name" 
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label for="phoneNumber">Phone Number *</label>
+            <input 
+              type="tel" 
+              id="phoneNumber" 
+              name="phoneNumber" 
+              [(ngModel)]="companyData.phoneNumber" 
+              class="form-control" 
+              placeholder="Enter phone number" 
+              required
+            >
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            [(ngModel)]="companyData.email" 
+            class="form-control" 
+            placeholder="Enter email address" 
+            required
+            pattern="^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$"
+          >
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="hideAddForm()">Cancel</button>
+          <button 
+            type="submit" 
+            class="btn btn-primary" 
+            [disabled]="!companyForm.valid"
+          >
+            Add Company
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Update Company Form -->
+  <div class="update-company-form" *ngIf="isEditFormVisible">
+    <div class="card">
+      <div class="card-header">
+        <h2>Update Company</h2>
+        <button class="close-btn" (click)="hideEditForm()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form (ngSubmit)="onUpdate()" #updateCompanyForm="ngForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="companyName">Company Name *</label>
+            <input 
+              type="text" 
+              id="companyName" 
+              name="companyName" 
+              [(ngModel)]="companyData.companyName" 
+              class="form-control" 
+              placeholder="Enter company name" 
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <input 
+              type="text" 
+              id="location" 
+              name="location" 
+              [(ngModel)]="companyData.location" 
+              class="form-control" 
+              placeholder="Enter location" 
+              required
+            >
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactPerson">Contact Person *</label>
+            <input 
+              type="text" 
+              id="contactPerson" 
+              name="contactPerson" 
+              [(ngModel)]="companyData.contactPerson" 
+              class="form-control" 
+              placeholder="Enter contact person name" 
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label for="phoneNumber">Phone Number *</label>
+            <input 
+              type="tel" 
+              id="phoneNumber" 
+              name="phoneNumber" 
+              [(ngModel)]="companyData.phoneNumber" 
+              class="form-control" 
+              placeholder="Enter phone number" 
+              required
+            >
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            [(ngModel)]="companyData.email" 
+            class="form-control" 
+            placeholder="Enter email address" 
+            required
+            pattern="^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$"
+          >
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="hideEditForm()">Cancel</button>
+          <button 
+            type="submit" 
+            class="btn btn-primary" 
+            [disabled]="!updateCompanyForm.valid"
+          >
+            Update Company
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Company Popup -->
+  <div class="view-company-popup" *ngIf="isViewPopupVisible">
+    <div class="popup-card">
+      <div class="popup-header">
+        <h2>Company Details</h2>
+        <button class="close-btn" (click)="hideViewPopup()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="popup-content">
+        <div class="detail-row">
+          <strong>Company Name:</strong>
+          <span>{{ viewCompanyDetails?.name }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>Industry:</strong>
+          <span>{{ viewCompanyDetails?.industry }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>Employees:</strong>
+          <span>{{ viewCompanyDetails?.employees }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>Status:</strong>
+          <span class="status-badge" [class]="getStatusClass(viewCompanyDetails?.status)">{{ viewCompanyDetails?.status }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>Registration Date:</strong>
+          <span>{{ viewCompanyDetails?.registrationDate }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>Contact:</strong>
+          <span>{{ viewCompanyDetails?.contact }}</span>
+        </div>
+      </div>
+      <div class="popup-actions">
+        <button class="btn btn-primary" (click)="hideViewPopup()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Stats -->
+  <div class="company-stats">
+    <div class="stat-box">
+      <div class="stat-value">142</div>
+      <div class="stat-label">Total Companies</div>
+    </div>
+    <div class="stat-box active">
+      <div class="stat-value">138</div>
+      <div class="stat-label">Active</div>
+    </div>
+    <div class="stat-box pending">
+      <div class="stat-value">4</div>
+      <div class="stat-label">Pending Approval</div>
+    </div>
+  </div>
+
+  <!-- Companies Table -->
+  <div class="companies-table-container">
+    <div class="table-header">
+      <h2>Registered Companies</h2>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search companies...">
+      </div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="companies-table">
+        <thead>
+          <tr>
+            <th>Company Name</th>
+            <th>Industry</th>
+            <th>Employees</th>
+            <th>Status</th>
+            <th>Registration Date</th>
+            <th>Contact</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (company of companies; track company.id) {
+            <tr>
+              <td>
+                <div class="company-name">
+                  <div class="company-icon">
+                    <i class="fas fa-building"></i>
+                  </div>
+                  <span>{{ company.name }}</span>
+                </div>
+              </td>
+              <td>{{ company.industry }}</td>
+              <td>{{ company.employees }}</td>
+              <td>
+                <span class="status-badge" [class]="getStatusClass(company.status)">
+                  {{ company.status }}
+                </span>
+              </td>
+              <td>{{ company.registrationDate }}</td>
+              <td>{{ company.contact }}</td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn-icon view" title="View Details" (click)="onView(company)">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn-icon edit" title="Edit" (click)="onEdit(company)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn-icon delete" title="Delete" (click)="onDelete(company)">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
